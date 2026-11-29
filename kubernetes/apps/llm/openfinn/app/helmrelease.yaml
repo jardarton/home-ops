@@ -43,7 +43,7 @@ spec:
           app:
             image: &image
               repository: registry.${SECRET_DOMAIN}/openfinn-hub
-              tag: 551730f@sha256:55e232fb2a07b6b572e4843a7323ef32f2b41ade4bd9d528b6fa22ccf017f6ba
+              tag: 426854a@sha256:c8746f448cd61a900b3c5386cee443e2738d0f4165cb218f226524c5f9c624a3
             env: &env
               TZ: Europe/Oslo
               # Reads take the logged-out phone first.
