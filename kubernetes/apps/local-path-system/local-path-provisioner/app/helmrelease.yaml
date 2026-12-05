@@ -32,7 +32,7 @@ spec:
   values:
     image:
       repository: mirror.gcr.io/rancher/local-path-provisioner
-      tag: v0.0.37
+      tag: v0.0.38
     helperImage:
       repository: mirror.gcr.io/library/busybox
       tag: 1.38.0
