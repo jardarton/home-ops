@@ -26,7 +26,7 @@ spec:
           app:
             image:
               repository: registry.${SECRET_DOMAIN}/tavla
-              tag: fc3adb4@sha256:e881d7abd28abcc4f5d50c41f08004167660c33d3f9fdf907965f1fbf7da3aaf
+              tag: 4bfb0b3@sha256:7db4bcadd73c9158a863e16b35f3ecea8710150600f4dcbf148e0ab503632ccd
             env:
               TAVLA_PUBLIC_URL: "https://tavla.${SECRET_DOMAIN}"
               TAVLA_NTFY_URL: http://ntfy.observability.svc.cluster.local/jardar
