@@ -20,3 +20,4 @@ resources:
   - ./mikkel-rev/ks.yaml
   - ./mikkel-rev-personal/ks.yaml
   - ./openfinn/ks.yaml
+  - ./tavla/ks.yaml
