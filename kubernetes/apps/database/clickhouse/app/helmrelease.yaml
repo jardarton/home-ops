@@ -43,7 +43,7 @@ spec:
           app:
             image:
               repository: docker.io/clickhouse/clickhouse-server
-              tag: 26.8.36.3@sha256:d426d2f612e1e189c90f9a3f8dcd85a03c6851273833817a296bb327e63aa7a7
+              tag: 26.11.10.7@sha256:e8ad43f2e14b281ccb1c88b8fca7ad81f95a296e272798fa9f1cc68dcfc2b004
             env:
               # Users come from users.xml; the entrypoint must not rewrite them.
               CLICKHOUSE_SKIP_USER_SETUP: "1"
