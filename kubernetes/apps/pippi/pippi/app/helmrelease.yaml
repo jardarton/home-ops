@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: registry.${SECRET_DOMAIN}/pippi
-              tag: 5a42d6e@sha256:4a7141805adc6f85116885d813421d5c9bfcd8da3ef652a5e946cd2194ad4b95
+              tag: 2b32daf@sha256:6c453830c2932f4649a67ec1b56a9842459beb307f77a4b09754b5f92a6ee489
             args: ["gateway"]
             env:
               TZ: Europe/Oslo
@@ -42,8 +42,8 @@ spec:
               PIPPI_WEB_DIR: /app/apps/web/dist
               PIPPI_KEEPER: kubernetes
               # The Bots run the Gateway's own image, and their Environments this one.
-              PIPPI_BOT_IMAGE: registry.${SECRET_DOMAIN}/pippi:5a42d6e@sha256:4a7141805adc6f85116885d813421d5c9bfcd8da3ef652a5e946cd2194ad4b95
-              PIPPI_ENVIRONMENT_IMAGE: registry.${SECRET_DOMAIN}/pippi-environment:5a42d6e@sha256:dd30800dbfbe1aa97d172b56fe1c73335b2dc3c92952bfc105192b0623933947
+              PIPPI_BOT_IMAGE: registry.${SECRET_DOMAIN}/pippi:2b32daf@sha256:6c453830c2932f4649a67ec1b56a9842459beb307f77a4b09754b5f92a6ee489
+              PIPPI_ENVIRONMENT_IMAGE: registry.${SECRET_DOMAIN}/pippi-environment:2b32daf@sha256:dd30800dbfbe1aa97d172b56fe1c73335b2dc3c92952bfc105192b0623933947
               PIPPI_KUBERNETES_BOT_SECRET: pippi-bots
               PIPPI_KUBERNETES_HOUSEHOLD_SECRET: pippi-household
               PIPPI_KUBERNETES_PULL_SECRET: registry-pull
