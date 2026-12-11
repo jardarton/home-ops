@@ -34,7 +34,7 @@ spec:
     # Pinned so a chart bump can't change the Ceph release.
     cephImage:
       repository: quay.io/ceph/ceph
-      tag: v20.2.4
+      tag: v21.2.0
     monitoring:
       enabled: true
       createPrometheusRules: true
