@@ -59,15 +59,6 @@ spec:
             valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
             valid_status_codes: [200, 400, 401, 405, 406]
             preferred_ip_protocol: ip4
-        # For MCP servers that leak a session per /mcp request; probe / where the
-        # app's own 404 proves the backend answered.
-        http_mcp_root:
-          prober: http
-          timeout: 5s
-          http:
-            valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
-            valid_status_codes: [404]
-            preferred_ip_protocol: ip4
         # echo is the gateway test app; its record should always exist.
         dns_lan:
           prober: dns

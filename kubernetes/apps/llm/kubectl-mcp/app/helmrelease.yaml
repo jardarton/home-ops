@@ -27,18 +27,31 @@ spec:
           app:
             image:
               repository: ghcr.io/rohitg00/kubectl-mcp-server
-              tag: 1.24.0@sha256:17134e36a3e1d3a5e457c12d61e8c7f7c52a7927c6ae4250131dfd95a74a2331
+              tag: 2.0.0@sha256:f1f57aa5d4952f3c49e4d9bb8071a143d0812bdc8253922d51eeca8a2615ea29
             args:
+              - serve
               - --transport=streamable-http
               - --host=0.0.0.0
               - --port=8000
+              - --toolsets=default,gitops
             env:
               MCP_DEBUG: "false"
+              # Only exposed on the internal gateway.
+              MCP_ALLOW_UNAUTHENTICATED: "true"
               TZ: Europe/Oslo
             ports:
               - containerPort: &httpPort 8000
                 name: http
                 protocol: TCP
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: *httpPort
+              readiness: *probe
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -52,10 +65,19 @@ spec:
         pod:
           securityContext:
             runAsNonRoot: true
-            runAsUser: 1000
-            runAsGroup: 1000
-            fsGroup: 1000
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
             fsGroupChangePolicy: OnRootMismatch
+    persistence:
+      home:
+        type: emptyDir
+        globalMounts:
+          - path: /home/mcp
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
     service:
       app:
         ports:
