@@ -113,23 +113,7 @@ spec:
         - https://github-mcp.${SECRET_DOMAIN}/mcp
         - https://ha-mcp.${SECRET_DOMAIN}/mcp
         - https://revit-mcp.${SECRET_DOMAIN}/mcp
----
-# yaml-language-server: $schema=https://schemas.budimanjojo.com/monitoring.coreos.com/probe_v1.json
-apiVersion: monitoring.coreos.com/v1
-kind: Probe
-metadata:
-  name: mcp-root
-spec:
-  module: http_mcp_root
-  prober:
-    url: blackbox-exporter.observability.svc.cluster.local:9115
-    path: /probe
-  targets:
-    staticConfig:
-      labels:
-        tier: standard
-      static:
-        - https://kubectl-mcp.${SECRET_DOMAIN}/
+        - https://kubectl-mcp.${SECRET_DOMAIN}/health
 ---
 # yaml-language-server: $schema=https://schemas.budimanjojo.com/monitoring.coreos.com/probe_v1.json
 apiVersion: monitoring.coreos.com/v1
