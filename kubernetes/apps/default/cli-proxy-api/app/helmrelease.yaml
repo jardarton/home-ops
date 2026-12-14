@@ -47,6 +47,8 @@ spec:
             command: ["/CLIProxyAPI/CLIProxyAPI"]
             args: ["--config", "/config/config.yaml"]
             env:
+              GOMEMLIMIT: "3200MiB"
+              GOGC: "50"
               WRITABLE_PATH: /data
               MANAGEMENT_PASSWORD:
                 valueFrom:
