@@ -26,7 +26,7 @@ spec:
           plugins:
             image:
               repository: ghcr.io/jardarton/cliproxy-key-scopes
-              tag: f5bc0a2@sha256:d283be5c02f6b69825d826a8b3362199dade88962b1976339cb9042d4d8f8611
+              tag: 7673ea2@sha256:abe196ce02fd314b76b62dce66d0c4a833e7ac27cd6f4d5090c33865843b5546
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -34,7 +34,7 @@ spec:
           capture:
             image:
               repository: ghcr.io/jardarton/cliproxy-capture
-              tag: f270c6c@sha256:78b55a508d32ae96b39329b16e39eddc74526c69226cf8f538241a87c89ba62b
+              tag: 6358b40@sha256:6d0b0133da33d3da92a9d959e146675b34c2097d6dc0a4fe8e9d7eaf8a60dec7
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
