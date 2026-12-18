@@ -10,6 +10,7 @@ resources:
   # - ./it-tools/ks.yaml
   - ./actual/ks.yaml
   - ./kroner/ks.yaml
+  - ./godkjenn/ks.yaml
   # - ./changedetection/ks.yaml
   - ./flaresolverr/ks.yaml
   # - ./n8n/ks.yaml

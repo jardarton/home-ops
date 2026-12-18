@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: godkjenn
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template-v5
+    namespace: flux-system
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    controllers:
+      godkjenn:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        # Pending requests live in memory and the state volume is ReadWriteOnce.
+        replicas: 1
+        strategy: Recreate
+        containers:
+          app:
+            image:
+              repository: registry.${SECRET_DOMAIN}/godkjenn
+              tag: 0e68e22@sha256:2a1872a53f3c83a3219df01caa892680ef5ebf992499e9305663d47ea157bc03
+            env:
+              LISTEN: 0.0.0.0:8787
+              STATE_FILE: /state/device.state
+              DEVICE_TOKEN_FILE: /secrets/DEVICE_TOKEN
+              HOST_TOKEN_FILES: /secrets/HOST_TOKEN
+              APNS_KEY_FILE: /secrets/APNS_KEY
+              APNS_TEAM_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: godkjenn-secret
+                    key: APNS_TEAM_ID
+              APNS_KEY_ID:
+                valueFrom:
+                  secretKeyRef:
+                    name: godkjenn-secret
+                    key: APNS_KEY_ID
+            ports:
+              - containerPort: &port 8787
+                name: http
+                protocol: TCP
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /healthz
+                    port: *port
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probe
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 10m
+                memory: 16Mi
+              limits:
+                memory: 64Mi
+        pod:
+          imagePullSecrets:
+            - name: registry-pull
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile: {type: RuntimeDefault}
+    service:
+      app:
+        annotations:
+          tailscale.com/expose: "true"
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        hostnames:
+          - "godkjenn.${SECRET_DOMAIN}"
+        parentRefs:
+          - name: internal
+            namespace: kube-system
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+    persistence:
+      # The phone's registration: its APNs token and public key.
+      state:
+        type: persistentVolumeClaim
+        storageClass: ceph-block
+        accessMode: ReadWriteOnce
+        size: 100Mi
+        globalMounts:
+          - path: /state
+      secrets:
+        type: secret
+        name: godkjenn-secret
+        defaultMode: 0440
+        globalMounts:
+          - path: /secrets
+            readOnly: true
