@@ -28,12 +28,12 @@ spec:
           app:
             image:
               repository: registry.${SECRET_DOMAIN}/godkjenn
-              tag: 0e68e22@sha256:2a1872a53f3c83a3219df01caa892680ef5ebf992499e9305663d47ea157bc03
+              tag: 4cb5532@sha256:f1044be4f0bea301920d6596fc9dbe5b84cd532658269d3b95868ec2d0459ab3
             env:
               LISTEN: 0.0.0.0:8787
               STATE_FILE: /state/device.state
               DEVICE_TOKEN_FILE: /secrets/DEVICE_TOKEN
-              HOST_TOKEN_FILES: /secrets/HOST_TOKEN
+              HOST_TOKENS_FILE: /secrets/HOST_TOKENS
               APNS_KEY_FILE: /secrets/APNS_KEY
               APNS_TEAM_ID:
                 valueFrom:
