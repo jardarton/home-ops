@@ -25,9 +25,8 @@ spec:
           app:
             image:
               repository: ghcr.io/rwlove/arr-mcp
-              # Upstream mcp-arr does not publish an image. This image is v1.6.5
-              # with aplaceforallmystuff/mcp-arr#22 applied to avoid HTTP transport deadlock.
-              tag: v1.6.5-deadlockfix1@sha256:841c0fd73c89ccb37573db9d376aed95e2f8bf90c338309e12d70e3334c7b43e
+              # Upstream mcp-arr does not publish an image.
+              tag: v1.7.3-dedupe1@sha256:f1ec764f788d7fb1802b9dbf5640b3d1b50bf0442055588ee9a0db35f1f916f3
             env:
               MCP_TRANSPORT: http
               HOST: 0.0.0.0
