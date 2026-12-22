@@ -91,12 +91,6 @@ spec:
         globalMounts:
           - path: /config
             readOnly: true
-      catalog:
-        type: configMap
-        name: cli-proxy-api-catalog
-        globalMounts:
-          - path: /catalog
-            readOnly: true
     service:
       app:
         annotations:
