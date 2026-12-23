@@ -144,6 +144,9 @@ spec:
           - path: /tmp
     service:
       app:
+        annotations:
+          tailscale.com/expose: "true"
+          tailscale.com/hostname: pippi
         ports:
           http:
             port: *httpPort
