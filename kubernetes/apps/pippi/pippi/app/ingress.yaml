@@ -1,0 +1,16 @@
+---
+# HTTPS straight to the Gateway on its own tailnet node, without the internal gateway or a subnet route.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pippi-tailscale
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: pippi
+      port:
+        number: 4800
+  tls:
+    - hosts:
+        - pippi

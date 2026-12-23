@@ -8,3 +8,4 @@ resources:
   - ./bots.sops.yaml
   - ./household.sops.yaml
   - ./helmrelease.yaml
+  - ./ingress.yaml
