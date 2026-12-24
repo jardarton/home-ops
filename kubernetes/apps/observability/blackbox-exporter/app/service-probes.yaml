@@ -51,7 +51,6 @@ spec:
       labels:
         tier: standard
       static:
-        - https://actual.${SECRET_DOMAIN}/
         - https://cli-proxy-api.${SECRET_DOMAIN}/
         - https://echo.${SECRET_DOMAIN}/
         - https://paperless.${SECRET_DOMAIN}/
