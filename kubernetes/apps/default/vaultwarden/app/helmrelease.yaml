@@ -31,7 +31,7 @@ spec:
               TZ: Europe/Oslo
               DATA_FOLDER: "/data"
               DOMAIN: https://passord.${SECRET_DOMAIN}
-              SIGNUPS_ALLOWED: true
+              SIGNUPS_ALLOWED: false
               SHOW_PASSWORD_HINT: true
               # SMTP_FROM: bitwarden@${SECRET_DOMAIN}
               # SMTP_FROM_NAME: Bitwarden
