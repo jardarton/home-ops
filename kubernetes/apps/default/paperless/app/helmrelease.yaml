@@ -31,7 +31,7 @@ spec:
           app:
             image:
               repository: ghcr.io/paperless-ngx/paperless-ngx
-              tag: 3.0.5
+              tag: 3.6.3@sha256:51992fd0d2b070a52c55b389025ee13d80991f05828f3c07b360e15d6a58b517
             env:
               # Configure application
               PAPERLESS_SECRET_KEY:
@@ -140,24 +140,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
-    configMaps:
-      s6-deps:
-        data:
-          init-tesseract-langs: ""
     persistence:
-      # Upstream s6 graph lets these run Django checks before OCR languages finish installing
-      s6-deps:
-        type: configMap
-        identifier: s6-deps
-        advancedMounts:
-          paperless:
-            app:
-              - path: /etc/s6-overlay/s6-rc.d/init-search-index/dependencies.d/init-tesseract-langs
-                subPath: init-tesseract-langs
-                readOnly: true
-              - path: /etc/s6-overlay/s6-rc.d/init-llmindex-migrate/dependencies.d/init-tesseract-langs
-                subPath: init-tesseract-langs
-                readOnly: true
       data:
         existingClaim: *app
         advancedMounts:
