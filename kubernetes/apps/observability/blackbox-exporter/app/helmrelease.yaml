@@ -59,12 +59,12 @@ spec:
             valid_http_versions: ["HTTP/1.1", "HTTP/2.0"]
             valid_status_codes: [200, 400, 401, 405, 406]
             preferred_ip_protocol: ip4
-        # echo is the gateway test app; its record should always exist.
+        # Any always-present internal route works; Grafana is one of them.
         dns_lan:
           prober: dns
           timeout: 5s
           dns:
-            query_name: echo.${SECRET_DOMAIN}
+            query_name: grafana.${SECRET_DOMAIN}
             query_type: A
             transport_protocol: udp
             preferred_ip_protocol: ip4
