@@ -52,7 +52,6 @@ spec:
         tier: standard
       static:
         - https://cli-proxy-api.${SECRET_DOMAIN}/
-        - https://echo.${SECRET_DOMAIN}/
         - https://paperless.${SECRET_DOMAIN}/
         - https://lidarr.${SECRET_DOMAIN}/
         - https://prowlarr.${SECRET_DOMAIN}/
@@ -62,7 +61,6 @@ spec:
         - https://zigbee2mqtt.${SECRET_DOMAIN}/
         - https://mikkel-rev.${SECRET_DOMAIN}/healthz
         - https://executor.${SECRET_DOMAIN}/
-        - https://makkapakka.${SECRET_DOMAIN}/
         - https://musikk.${SECRET_DOMAIN}/
         - https://grafana.${SECRET_DOMAIN}/
         - https://alertmanager.${SECRET_DOMAIN}/

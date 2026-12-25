@@ -15,7 +15,6 @@ resources:
   - ./jellyfin-mcp/ks.yaml
   # - ./hermes/ks.yaml
   # - ./johan/ks.yaml
-  - ./makkapakka/ks.yaml
   - ./mikkel-rev/ks.yaml
   - ./mikkel-rev-personal/ks.yaml
   - ./openfinn/ks.yaml
