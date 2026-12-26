@@ -33,7 +33,7 @@ spec:
       webhook:
         image:
           repository: ghcr.io/muhlba91/external-dns-provider-adguard
-          tag: v11.1.1@sha256:b3dfe851982b59a36bf2e15f42ca4015b7ef39ddf7a808c39a855a05a61b5892
+          tag: v12.0.0@sha256:bac4dd17a118b61b9ef81823be7bf3c66410f9de66f96a80b3a600a4f799b79c
         livenessProbe:
           httpGet:
             path: /healthz
