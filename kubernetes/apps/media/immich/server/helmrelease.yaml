@@ -44,7 +44,7 @@ spec:
               tag: v3.4.2
             resources:
               requests:
-                cpu: 100m
+                cpu: 50m
                 memory: 1Gi
               limits:
                 gpu.intel.com/i915: 1
@@ -71,6 +71,8 @@ spec:
                   #         name: immich-database-pguser-immich
                   #         key: uri
     defaultPodOptions:
+      nodeSelector:
+        kubernetes.io/hostname: hp-2
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
