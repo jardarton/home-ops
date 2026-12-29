@@ -204,6 +204,8 @@ spec:
           foldersFromFilesStructure: true
       datasources:
         enabled: true
+        env:
+          HEALTH_PORT: "8081"
         searchNamespace: ALL
         labelValue: ""
     serviceMonitor:
