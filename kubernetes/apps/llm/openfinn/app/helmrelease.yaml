@@ -164,7 +164,7 @@ spec:
                 memory: 32Mi
               # It keeps an index of every market in memory.
               limits:
-                memory: 1536Mi
+                memory: 3Gi
       # Each morning: sync the watches, label what is new, post new deals.
       sync:
         type: cronjob
@@ -191,7 +191,7 @@ spec:
               OPENFINN_NOTIFY_CHECK: kubectl -n llm logs -l app.kubernetes.io/controller=sync --tail=200
               OPENFINN_DEAL_ALERTS: >-
                 [{"name":"iPads near home","watch":"ipad-tablets","segment":["type=tablet"],"by":["model"],"below":"q1","within":30,"allow_incomplete":true},
-                {"name":"PS1 consoles","watch":"ps1-consoles","segment":["type=console","model=ps1"]}]
+                {"name":"PS1 consoles","watch":"playstation-1","segment":["type=console","model=ps1"]}]
               OPENFINN_LABELING_COMMAND: '["openfinn-labeler"]'
               OPENFINN_LABELING_MAX_LISTINGS: "300"
               OPENFINN_LABELING_MAX_IMAGE_LISTINGS: "20"
