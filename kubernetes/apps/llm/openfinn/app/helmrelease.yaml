@@ -47,7 +47,7 @@ spec:
             env: &env
               TZ: Europe/Oslo
               # Reads take the logged-out phone first.
-              OPENFINN_CONNECTORS: >-
+              OPENFINN_CONNECTORS: &connectors >-
                 [{"name":"samsung","url":"http://192.168.1.10:4841/","token_file":"/secrets/CONNECTOR_TOKEN"},
                 {"name":"cat","url":"http://192.168.1.10:4842/","token_file":"/secrets/CONNECTOR_TOKEN"}]
               OPENFINN_MCP_TOKEN_FILE: /secrets/MCP_TOKEN
@@ -100,17 +100,24 @@ spec:
                 memory: 64Mi
               limits:
                 memory: 512Mi
-      # Read-only web pages over the store: watches, prices, deals. It has no
-      # connectors, so it cannot reach FINN, and no login, so LAN only.
+      # Web pages over the store and the phone app's API: watches, prices,
+      # deals. These have no login, so LAN only. What reads FINN through the
+      # connectors, under /api/live, needs the token.
       web:
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
           app:
             image: *image
-            command: ["openfinn-web", "--listen", "0.0.0.0:4831"]
+            command:
+              - openfinn-web
+              - --listen
+              - 0.0.0.0:4831
+              - --token-file
+              - /secrets/WEB_TOKEN
             env:
               TZ: Europe/Oslo
+              OPENFINN_CONNECTORS: *connectors
               OPENFINN_IMAGES_BUCKET: openfinn-images
               OPENFINN_IMAGES_S3_ENDPOINT: http://192.168.1.10:3900
               OPENFINN_IMAGES_S3_ACCESS_KEY_ID_FILE: /secrets/S3_ACCESS_KEY_ID
@@ -155,8 +162,9 @@ spec:
               requests:
                 cpu: 10m
                 memory: 32Mi
+              # It keeps an index of every market in memory.
               limits:
-                memory: 256Mi
+                memory: 1536Mi
       # Each morning: sync the watches, label what is new, post new deals.
       sync:
         type: cronjob
