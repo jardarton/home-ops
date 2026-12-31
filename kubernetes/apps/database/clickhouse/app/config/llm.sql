@@ -116,6 +116,12 @@ ENGINE = MergeTree
 PARTITION BY toYYYYMM(timestamp)
 ORDER BY (timestamp, session_id);
 
+-- Sync inserted parts to disk before confirming them. Otherwise a node crash
+-- loses rows the capture plugin believes are stored and will not send again.
+ALTER TABLE llm.messages MODIFY SETTING fsync_after_insert = 1, fsync_part_directory = 1;
+ALTER TABLE llm.exchanges MODIFY SETTING fsync_after_insert = 1, fsync_part_directory = 1;
+ALTER TABLE llm.usage MODIFY SETTING fsync_after_insert = 1, fsync_part_directory = 1;
+
 CREATE VIEW IF NOT EXISTS llm.session_stats AS
 SELECT
     session_id,
