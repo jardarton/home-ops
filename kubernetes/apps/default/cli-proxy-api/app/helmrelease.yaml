@@ -34,7 +34,7 @@ spec:
           capture:
             image:
               repository: ghcr.io/jardarton/cliproxy-capture
-              tag: 6358b40@sha256:6d0b0133da33d3da92a9d959e146675b34c2097d6dc0a4fe8e9d7eaf8a60dec7
+              tag: 99e4952@sha256:d5a619a57f06786e705fec9b8b6ed1bc899677d456dd6abbaa9325dcd8d28fb2
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
