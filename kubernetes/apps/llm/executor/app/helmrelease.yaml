@@ -31,7 +31,7 @@ spec:
           app:
             image:
               repository: ghcr.io/usefulsoftwareco/executor-selfhost
-              tag: v1.6.12@sha256:fc869d8e0ec5eb00ea43cb89897c3ad5569b85bc56d9865c737df62f181de516
+              tag: v1.6.14@sha256:0b97b2a205b6ca53a63af59a4bbb15caddfdd7c90350e38ae9c226efafb35a5d
             env:
               EXECUTOR_WEB_BASE_URL: https://executor.${SECRET_DOMAIN}
               EXECUTOR_ALLOW_LOCAL_NETWORK: "true"
