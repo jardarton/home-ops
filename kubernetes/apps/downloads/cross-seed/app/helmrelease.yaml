@@ -24,7 +24,7 @@ spec:
           app:
             image:
               repository: ghcr.io/cross-seed/cross-seed
-              tag: 6.13.10@sha256:d566fc2706775ccddb4749afc18109a79d813d10b4f7cbfcabf75946a29cd271
+              tag: 6.13.11@sha256:6b75582c3e48f293bf595f480d158196312d2badfd1c33dde829803478b8a905
             args: ["daemon"]
             env:
               TZ: Europe/Oslo
